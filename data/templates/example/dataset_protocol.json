@@ -1,0 +1,59 @@
+{
+  "season_start_month": 7,
+  "selection_folds": [
+    [
+      "2025-09-07",
+      "2025-09-15",
+      "2025-09-30"
+    ],
+    [
+      "2025-09-22",
+      "2025-09-30",
+      "2025-10-15"
+    ]
+  ],
+  "fit_end": "2025-10-15",
+  "calibration": [
+    "2025-10-23",
+    "2025-11-15"
+  ],
+  "conformalization": [
+    "2025-11-23",
+    "2025-12-15"
+  ],
+  "policy": [
+    "2025-12-23",
+    "2026-01-15"
+  ],
+  "temporal_holdout_from": "2026-01-23",
+  "purge_days": 7,
+  "default_as_of": "2026-04-15",
+  "injury_elevated_quantile": 0.9,
+  "development_teams": [
+    "AG-SYN-T01",
+    "AG-SYN-T02",
+    "AG-SYN-T03",
+    "AG-SYN-T04",
+    "AG-SYN-T05",
+    "AG-SYN-T06",
+    "AG-SYN-T07",
+    "AG-SYN-T08",
+    "AG-SYN-T09",
+    "AG-SYN-T10",
+    "AG-SYN-T11",
+    "AG-SYN-T12",
+    "AG-SYN-T13"
+  ],
+  "external_teams": [
+    "AG-SYN-T14",
+    "AG-SYN-T15",
+    "AG-SYN-T16",
+    "AG-SYN-T17",
+    "AG-SYN-T18",
+    "AG-SYN-T19",
+    "AG-SYN-T20",
+    "AG-SYN-T21"
+  ],
+  "note": "Copied to <dataset>/dataset_protocol.json. Frozen protocol: development teams/dates for fitting and choices, separate calibration/conformal/policy blocks with 7-day purges, then locked evaluation on a temporal holdout (same teams, later dates) and an external holdout (teams never used in development).",
+  "dataset_label": "Synthetic season 2025/26"
+}

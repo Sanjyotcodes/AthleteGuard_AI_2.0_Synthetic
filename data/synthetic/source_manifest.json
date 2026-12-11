@@ -1,0 +1,118 @@
+{
+  "generated": "2026-12-06",
+  "sources": [
+    {
+      "id": "SM",
+      "name": "SoccerMon subjective archive",
+      "status": "used",
+      "url": "https://zenodo.org/records/10033832",
+      "doi": "10.5281/zenodo.10033832",
+      "license": "CC BY 4.0",
+      "citation": "Midoglu et al. (2024), Scientific Data 11, 553. https://doi.org/10.1038/s41597-024-03386-x",
+      "local_path": "data/raw/subjective.zip",
+      "md5": "a3e86aeca611f77c9331a535eae00bf7",
+      "sha256": "338e9878fbed1f941cfc37b3f012cb356f97cc0f726e80a79aa5c8e67cc2a87c",
+      "fit_partition": "TeamA 2020",
+      "fit_counts": {
+        "athletes": 23,
+        "athlete_calendar_days": 5912,
+        "date_min": "2020-01-28",
+        "date_max": "2020-12-31",
+        "membership_days_per_athlete": {
+          "p0": 155.0,
+          "p5": 176.3,
+          "p25": 203.5,
+          "p50": 286.0,
+          "p75": 287.0,
+          "p95": 330.49999999999994,
+          "p100": 339.0
+        },
+        "wellness_report_rate_overall": 0.7320703653585927,
+        "wellness_report_rate_per_athlete": {
+          "p0": 0.2208955223880597,
+          "p5": 0.26059988351776353,
+          "p25": 0.6580736336833898,
+          "p50": 0.8263157894736842,
+          "p75": 0.8976149548775247,
+          "p95": 0.988144782047221,
+          "p100": 1.0
+        },
+        "session_day_rate_per_athlete": {
+          "p0": 0.22686567164179106,
+          "p5": 0.2469772859638905,
+          "p25": 0.6304753820033956,
+          "p50": 0.7473684210526316,
+          "p75": 0.821995078092639,
+          "p95": 0.8574737762237762,
+          "p100": 0.8606271777003485
+        },
+        "membership_definition": "v1: first to last observed wellness/session per athlete-year",
+        "injury_report_rows": 139,
+        "illness_reports": 2,
+        "game_performance_reports": 26
+      },
+      "excluded_from_fitting": [
+        "TeamA 2021",
+        "TeamB 2020",
+        "TeamB 2021"
+      ],
+      "transformations": "v1 normalisation reused read-only; profile statistics in reports/reference/soccermon_profile.json"
+    },
+    {
+      "id": "CA",
+      "name": "dcaribou/transfermarkt-datasets",
+      "status": "used (aggregate exposure templates only)",
+      "url": "https://github.com/dcaribou/transfermarkt-datasets",
+      "download_base": "https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/",
+      "license": "CC0-1.0 (repository)",
+      "snapshot_last_modified": "2026-09-05",
+      "files_sha256": {
+        "appearances.csv.gz": "e096c2b158fc3d52c4550526c4d4850dd62f31007652f4bcae112eadb1646802",
+        "clubs.csv.gz": "aa57ab56e87faffaea1e8697439a32caf10116d8f2f2dfb3a57193c0bb1d641b",
+        "competitions.csv.gz": "8924ddfbc0e9989f4a42a3c32ebb6faa671614625086d7fa84353f955352ea88",
+        "game_lineups.csv.gz": "5e83d6fad28364aadfea608013700cf09990062eede1ad9ef189189b0af47ba2",
+        "games.csv.gz": "142561989017d379bcf9e72bad0b87e0996bae0e7b710ebb3def9255f464c741",
+        "players.csv.gz": "d22e407981d5b51a79bf8ff59835729f3526f7dc3495a6d8ed2f852ed2e86403"
+      },
+      "local_path": "data/reference/caribou/snapshot_2026-09-05 (git-ignored)",
+      "filters": {
+        "league": "DK1",
+        "fit_seasons": [
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "holdout_seasons": [
+          2024
+        ],
+        "clubs": "DK1 clubs of each season, all their tracked competitions"
+      },
+      "fit_counts": {
+        "club_seasons": 48,
+        "player_club_seasons": 1652,
+        "lineup_rows": 26072,
+        "players": 883
+      },
+      "integrity_notes": {
+        "lineup_duplicate_game_player_rows": 12,
+        "fit_starters_without_minutes": 652
+      },
+      "domain_shift": "Men's professional football (Denmark); cohort is fictional elite women. Exposure patterns are ASSUMPTION-tagged templates.",
+      "rights_note": "Repository is CC0; underlying Transfermarkt-derived facts. Used for aggregate exposure templates only; no player identity is carried into synthetic data."
+    },
+    {
+      "id": "TI",
+      "name": "salimt/football-datasets injury histories",
+      "status": "BLOCKED",
+      "url": "https://github.com/salimt/football-datasets",
+      "license": null,
+      "reason": "Repository reports no licence (GitHub API license=null, checked 2026-12-06). Not downloaded. Injury hazard and durations are explicit assumptions."
+    }
+  ],
+  "not_used": [
+    "SoccerMon objective/GPS archives",
+    "Live Transfermarkt website",
+    "Any real player identity, name or image"
+  ]
+}

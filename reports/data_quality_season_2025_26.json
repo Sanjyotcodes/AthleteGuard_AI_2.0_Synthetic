@@ -1,0 +1,1089 @@
+{
+  "run": "season_2025_26",
+  "run_manifest": {
+    "generation_version": "syn-0.1.0",
+    "profile": "mvp",
+    "scenario_id": "default",
+    "seed": 20261206,
+    "timeline": [
+      "2025-07-01",
+      "2026-06-30"
+    ],
+    "counts": {
+      "players": 500,
+      "teams": 21,
+      "fixtures": 615,
+      "appearances": 14643,
+      "training_sessions": 158492,
+      "wellness_daily": 182500,
+      "injury_events": 784,
+      "illness_events": 427
+    }
+  },
+  "integrity": {
+    "unique_player_day_wellness": {
+      "pass": true,
+      "detail": null
+    },
+    "unique_player_day_features": {
+      "pass": true,
+      "detail": null
+    },
+    "unique_player_ids": {
+      "pass": true,
+      "detail": null
+    },
+    "fk_player_wellness": {
+      "pass": true,
+      "detail": 0
+    },
+    "fk_player_appearances": {
+      "pass": true,
+      "detail": 0
+    },
+    "fk_player_sessions": {
+      "pass": true,
+      "detail": 0
+    },
+    "fk_player_injuries": {
+      "pass": true,
+      "detail": 0
+    },
+    "fk_player_features": {
+      "pass": true,
+      "detail": 0
+    },
+    "fk_player_labels": {
+      "pass": true,
+      "detail": 0
+    },
+    "fk_fixture_appearances": {
+      "pass": true,
+      "detail": null
+    },
+    "team_consistency": {
+      "pass": true,
+      "detail": null
+    },
+    "is_synthetic_players": {
+      "pass": true,
+      "detail": null
+    },
+    "is_synthetic_teams": {
+      "pass": true,
+      "detail": null
+    },
+    "is_synthetic_fixtures": {
+      "pass": true,
+      "detail": null
+    },
+    "is_synthetic_appearances": {
+      "pass": true,
+      "detail": null
+    },
+    "is_synthetic_training_sessions": {
+      "pass": true,
+      "detail": null
+    },
+    "is_synthetic_wellness_daily": {
+      "pass": true,
+      "detail": null
+    },
+    "is_synthetic_injury_events": {
+      "pass": true,
+      "detail": null
+    },
+    "is_synthetic_illness_events": {
+      "pass": true,
+      "detail": null
+    },
+    "is_synthetic_features": {
+      "pass": true,
+      "detail": null
+    },
+    "is_synthetic_labels": {
+      "pass": true,
+      "detail": null
+    },
+    "bounds_readiness": {
+      "pass": true,
+      "detail": [
+        1.0,
+        10.0
+      ]
+    },
+    "bounds_fatigue": {
+      "pass": true,
+      "detail": [
+        1.0,
+        5.0
+      ]
+    },
+    "bounds_sleep_quality": {
+      "pass": true,
+      "detail": [
+        1.0,
+        5.0
+      ]
+    },
+    "bounds_sleep_duration_hours": {
+      "pass": true,
+      "detail": [
+        2.5,
+        12.0
+      ]
+    },
+    "bounds_soreness": {
+      "pass": true,
+      "detail": [
+        1.0,
+        5.0
+      ]
+    },
+    "bounds_stress": {
+      "pass": true,
+      "detail": [
+        1.0,
+        5.0
+      ]
+    },
+    "bounds_mood": {
+      "pass": true,
+      "detail": [
+        1.0,
+        5.0
+      ]
+    },
+    "values_only_when_reported": {
+      "pass": true,
+      "detail": null
+    },
+    "fatigue_burden_derivation": {
+      "pass": true,
+      "detail": null
+    },
+    "nonnegative_minutes": {
+      "pass": true,
+      "detail": null
+    },
+    "srpe_derivation": {
+      "pass": true,
+      "detail": null
+    },
+    "load_equals_logged_srpe": {
+      "pass": true,
+      "detail": {
+        "load_days": 112556,
+        "logged_days": 112556
+      }
+    },
+    "one_fixture_per_team_day": {
+      "pass": true,
+      "detail": null
+    },
+    "max_11_starters": {
+      "pass": true,
+      "detail": 11
+    },
+    "minutes_only_on_own_fixtures": {
+      "pass": true,
+      "detail": null
+    },
+    "no_minutes_while_unavailable": {
+      "pass": true,
+      "detail": 0
+    },
+    "no_sessions_while_unavailable": {
+      "pass": true,
+      "detail": 0
+    },
+    "injury_return_after_onset": {
+      "pass": true,
+      "detail": null
+    },
+    "no_overlapping_injury_episodes": {
+      "pass": true,
+      "detail": 0
+    },
+    "availability_matches_injury_events": {
+      "pass": true,
+      "detail": {
+        "event_days": 14222,
+        "status_days": 14222
+      }
+    },
+    "age_progresses": {
+      "pass": true,
+      "detail": null
+    },
+    "v1_features_batch_equals_asof": {
+      "pass": true,
+      "detail": 0.0
+    },
+    "no_forbidden_columns_in_features": {
+      "pass": true,
+      "detail": [
+        "player_id",
+        "team_id"
+      ]
+    },
+    "no_label_columns_in_features": {
+      "pass": true,
+      "detail": null
+    },
+    "no_soccermon_ids": {
+      "pass": true,
+      "detail": null
+    },
+    "no_caribou_name_matches": {
+      "pass": true,
+      "detail": []
+    },
+    "no_copied_28day_readiness_sequences": {
+      "pass": true,
+      "detail": 0
+    },
+    "info_14day_chance_collisions": {
+      "pass": true,
+      "detail": "26 low-variety 14-day sequences coincide by chance (informational; generator never sees raw sequences)"
+    }
+  },
+  "fidelity": [
+    {
+      "domain": "SM",
+      "stat": "readiness.mean",
+      "real": 6.681839186691312,
+      "synthetic": 6.7492603886941875,
+      "abs_diff": 0.06742120200287527,
+      "yardstick_real_split_half": 0.26208190324108216,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.26208190324108216,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "readiness.between_sd",
+      "real": 0.7847645839995777,
+      "synthetic": 0.7971248338338874,
+      "abs_diff": 0.012360249834309722,
+      "yardstick_real_split_half": 0.42802121033942164,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.42802121033942164,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "readiness.within_sd",
+      "real": 1.1800743204796968,
+      "synthetic": 1.1721740716667843,
+      "abs_diff": 0.007900248812912514,
+      "yardstick_real_split_half": 0.24556123344074865,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.24556123344074865,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "readiness.icc",
+      "real": 0.3066351281278927,
+      "synthetic": 0.3162177681506451,
+      "abs_diff": 0.009582640022752442,
+      "yardstick_real_split_half": 0.14852667958158886,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.14852667958158886,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "readiness.acf1",
+      "real": 0.27673603649665396,
+      "synthetic": 0.2671148367675595,
+      "abs_diff": 0.009621199729094476,
+      "yardstick_real_split_half": 0.057349552397147535,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.057349552397147535,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "readiness.acf7",
+      "real": 0.19911728915584775,
+      "synthetic": 0.18072454293602444,
+      "abs_diff": 0.018392746219823314,
+      "yardstick_real_split_half": 0.023190430575379395,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.023190430575379395,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "readiness.load_beta",
+      "real": -0.252289251163485,
+      "synthetic": -0.2699412887839835,
+      "abs_diff": 0.017652037620498495,
+      "yardstick_real_split_half": 0.06370230171061902,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.06370230171061902,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "readiness.level_TV",
+      "real": 0.0,
+      "synthetic": 0.02681739663943393,
+      "abs_diff": 0.02681739663943393,
+      "yardstick_real_split_half": 0.15855013704690704,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.15855013704690704,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "fatigue.mean",
+      "real": 3.0917494800092444,
+      "synthetic": 3.081873075114166,
+      "abs_diff": 0.009876404895078572,
+      "yardstick_real_split_half": 0.027633813030162546,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.027633813030162546,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "fatigue.between_sd",
+      "real": 0.32899304301325827,
+      "synthetic": 0.29872964352128856,
+      "abs_diff": 0.03026339949196971,
+      "yardstick_real_split_half": 0.0777093165215117,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.0777093165215117,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "fatigue.within_sd",
+      "real": 0.577316751166305,
+      "synthetic": 0.5406846171537547,
+      "abs_diff": 0.03663213401255028,
+      "yardstick_real_split_half": 0.1397004182203605,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.1397004182203605,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "fatigue.icc",
+      "real": 0.24513886732584286,
+      "synthetic": 0.23386858356445905,
+      "abs_diff": 0.01127028376138381,
+      "yardstick_real_split_half": 0.18200412609314062,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.18200412609314062,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "fatigue.acf1",
+      "real": 0.18129253009792987,
+      "synthetic": 0.16486811624891604,
+      "abs_diff": 0.01642441384901383,
+      "yardstick_real_split_half": 0.03638288096087822,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.03638288096087822,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "fatigue.acf7",
+      "real": 0.0826470916954691,
+      "synthetic": 0.06550082183926142,
+      "abs_diff": 0.01714626985620768,
+      "yardstick_real_split_half": 0.007236401870031009,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.007236401870031009,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "fatigue.load_beta",
+      "real": -0.14928349221852694,
+      "synthetic": -0.15464212944788716,
+      "abs_diff": 0.005358637229360225,
+      "yardstick_real_split_half": 0.010288779438348827,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.010288779438348827,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "fatigue.level_TV",
+      "real": 0.0,
+      "synthetic": 0.04109095513361874,
+      "abs_diff": 0.04109095513361874,
+      "yardstick_real_split_half": 0.06863499235749217,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.06863499235749217,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "sleep_quality.mean",
+      "real": 3.397272937370002,
+      "synthetic": 3.411421115713137,
+      "abs_diff": 0.014148178343134976,
+      "yardstick_real_split_half": 0.1676604591727595,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.1676604591727595,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "sleep_quality.between_sd",
+      "real": 0.33406601616153236,
+      "synthetic": 0.322096644147339,
+      "abs_diff": 0.011969372014193347,
+      "yardstick_real_split_half": 0.07991167167806795,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.07991167167806795,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "sleep_quality.within_sd",
+      "real": 0.6836683062835014,
+      "synthetic": 0.6647317043841646,
+      "abs_diff": 0.01893660189933677,
+      "yardstick_real_split_half": 0.10087864177456152,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.10087864177456152,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "sleep_quality.icc",
+      "real": 0.19274547450478688,
+      "synthetic": 0.1901456992910336,
+      "abs_diff": 0.0025997752137532915,
+      "yardstick_real_split_half": 0.12016270321234865,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.12016270321234865,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "sleep_quality.acf1",
+      "real": 0.1368557645394212,
+      "synthetic": 0.12332164622918124,
+      "abs_diff": 0.013534118310239956,
+      "yardstick_real_split_half": 0.004261583966708948,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.004261583966708948,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "sleep_quality.acf7",
+      "real": 0.08634483116068059,
+      "synthetic": 0.07339400318703193,
+      "abs_diff": 0.01295082797364866,
+      "yardstick_real_split_half": 0.026259959937226032,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.026259959937226032,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "sleep_quality.load_beta",
+      "real": -0.03573453080222038,
+      "synthetic": -0.03969028846743713,
+      "abs_diff": 0.003955757665216747,
+      "yardstick_real_split_half": 0.029185646268442347,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.029185646268442347,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "sleep_quality.level_TV",
+      "real": 0.0,
+      "synthetic": 0.011383041068509934,
+      "abs_diff": 0.011383041068509934,
+      "yardstick_real_split_half": 0.10529979935445981,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.10529979935445981,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "sleep_duration_hours.mean",
+      "real": 8.251790251790252,
+      "synthetic": 8.256868902947826,
+      "abs_diff": 0.005078651157573333,
+      "yardstick_real_split_half": 0.2843572108565997,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.2843572108565997,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "sleep_duration_hours.between_sd",
+      "real": 0.4533790156464235,
+      "synthetic": 0.4681242532917574,
+      "abs_diff": 0.014745237645333864,
+      "yardstick_real_split_half": 0.04485675480475293,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.04485675480475293,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "sleep_duration_hours.within_sd",
+      "real": 0.8663336934474604,
+      "synthetic": 0.8699355054299903,
+      "abs_diff": 0.0036018119825299566,
+      "yardstick_real_split_half": 0.03255272217002936,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.03255272217002936,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "sleep_duration_hours.icc",
+      "real": 0.2149936331906453,
+      "synthetic": 0.22454555462773473,
+      "abs_diff": 0.009551921437089439,
+      "yardstick_real_split_half": 0.04606415946646733,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.04606415946646733,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "sleep_duration_hours.acf1",
+      "real": 0.06462969336554907,
+      "synthetic": 0.15433798855271344,
+      "abs_diff": 0.08970829518716437,
+      "yardstick_real_split_half": 0.02652238081339984,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.02652238081339984,
+      "within_tolerance": false
+    },
+    {
+      "domain": "SM",
+      "stat": "sleep_duration_hours.acf7",
+      "real": 0.12519071594718406,
+      "synthetic": 0.10680864909461188,
+      "abs_diff": 0.018382066852572182,
+      "yardstick_real_split_half": 0.06934933944989706,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.06934933944989706,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "sleep_duration_hours.load_beta",
+      "real": -0.018337911434469414,
+      "synthetic": -0.01585432421630752,
+      "abs_diff": 0.0024835872181618937,
+      "yardstick_real_split_half": 0.026704483519545907,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.026704483519545907,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "soreness.mean",
+      "real": 2.7817551963048497,
+      "synthetic": 2.815453704125135,
+      "abs_diff": 0.03369850782028516,
+      "yardstick_real_split_half": 0.028112607534446443,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.028112607534446443,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "soreness.between_sd",
+      "real": 0.4357974441553454,
+      "synthetic": 0.434043008130777,
+      "abs_diff": 0.0017544360245683732,
+      "yardstick_real_split_half": 0.07753636680449438,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.07753636680449438,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "soreness.within_sd",
+      "real": 0.682816794073148,
+      "synthetic": 0.6600514273999631,
+      "abs_diff": 0.02276536667318485,
+      "yardstick_real_split_half": 0.0638303031577977,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.0638303031577977,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "soreness.icc",
+      "real": 0.28944150390966017,
+      "synthetic": 0.3018827752055452,
+      "abs_diff": 0.012441271295885015,
+      "yardstick_real_split_half": 0.11210123246894158,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.11210123246894158,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "soreness.acf1",
+      "real": 0.362870959538331,
+      "synthetic": 0.3594446218601074,
+      "abs_diff": 0.00342633767822359,
+      "yardstick_real_split_half": 0.04485553273772053,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.04485553273772053,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "soreness.acf7",
+      "real": 0.10051964231719229,
+      "synthetic": 0.1036568639389184,
+      "abs_diff": 0.0031372216217261106,
+      "yardstick_real_split_half": 0.07490783833673662,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.07490783833673662,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "soreness.load_beta",
+      "real": -0.13310269221183035,
+      "synthetic": -0.1396128168617712,
+      "abs_diff": 0.006510124649940857,
+      "yardstick_real_split_half": 0.03349637658584183,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.03349637658584183,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "soreness.level_TV",
+      "real": 0.0,
+      "synthetic": 0.022771685638241942,
+      "abs_diff": 0.022771685638241942,
+      "yardstick_real_split_half": 0.012770767549500813,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.012770767549500813,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "stress.mean",
+      "real": 3.2173712173712175,
+      "synthetic": 3.1756102741492573,
+      "abs_diff": 0.04176094322196011,
+      "yardstick_real_split_half": 0.06953041172902008,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.06953041172902008,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "stress.between_sd",
+      "real": 0.41195343301406406,
+      "synthetic": 0.4185818590008481,
+      "abs_diff": 0.006628425986784037,
+      "yardstick_real_split_half": 0.2276493502528747,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.2276493502528747,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "stress.within_sd",
+      "real": 0.6035958203120806,
+      "synthetic": 0.5721417444599978,
+      "abs_diff": 0.03145407585208282,
+      "yardstick_real_split_half": 0.10611516100343399,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.10611516100343399,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "stress.icc",
+      "real": 0.31778084443399734,
+      "synthetic": 0.3486386433001524,
+      "abs_diff": 0.03085779886615503,
+      "yardstick_real_split_half": 0.3083227365095492,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.3083227365095492,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "stress.acf1",
+      "real": 0.4122594763162547,
+      "synthetic": 0.3881146152207218,
+      "abs_diff": 0.024144861095532877,
+      "yardstick_real_split_half": 0.1273559476728397,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.1273559476728397,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "stress.acf7",
+      "real": 0.22775991124093034,
+      "synthetic": 0.19689216340622398,
+      "abs_diff": 0.03086774783470636,
+      "yardstick_real_split_half": 0.07840013424519154,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.07840013424519154,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "stress.load_beta",
+      "real": 0.07626933734266383,
+      "synthetic": 0.07732072446416868,
+      "abs_diff": 0.0010513871215048487,
+      "yardstick_real_split_half": 0.026388784588996052,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.026388784588996052,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "stress.level_TV",
+      "real": 0.0,
+      "synthetic": 0.028187332429287726,
+      "abs_diff": 0.028187332429287726,
+      "yardstick_real_split_half": 0.07694589512363095,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.07694589512363095,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "mood.mean",
+      "real": 3.47864234587855,
+      "synthetic": 3.438646397524009,
+      "abs_diff": 0.0399959483545409,
+      "yardstick_real_split_half": 0.021324084499144025,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.021324084499144025,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "mood.between_sd",
+      "real": 0.3815167201801321,
+      "synthetic": 0.3820304173975557,
+      "abs_diff": 0.0005136972174236143,
+      "yardstick_real_split_half": 0.2006089175506629,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.2006089175506629,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "mood.within_sd",
+      "real": 0.541918312732805,
+      "synthetic": 0.5250312017155219,
+      "abs_diff": 0.01688711101728313,
+      "yardstick_real_split_half": 0.13579386240729346,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.13579386240729346,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "mood.icc",
+      "real": 0.331386411521251,
+      "synthetic": 0.3461705599310902,
+      "abs_diff": 0.014784148409839215,
+      "yardstick_real_split_half": 0.33700127466088237,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.33700127466088237,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "mood.acf1",
+      "real": 0.3173870182835269,
+      "synthetic": 0.3047296042047412,
+      "abs_diff": 0.012657414078785678,
+      "yardstick_real_split_half": 0.03835393362746348,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.03835393362746348,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "mood.acf7",
+      "real": 0.18133669063799976,
+      "synthetic": 0.16391705178226315,
+      "abs_diff": 0.017419638855736608,
+      "yardstick_real_split_half": 0.05052416024123316,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.05052416024123316,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "mood.load_beta",
+      "real": 0.004687012581300273,
+      "synthetic": 0.006358331602790815,
+      "abs_diff": 0.001671319021490542,
+      "yardstick_real_split_half": 0.040489298241767516,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.040489298241767516,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "mood.level_TV",
+      "real": 0.0,
+      "synthetic": 0.024035904496500116,
+      "abs_diff": 0.024035904496500116,
+      "yardstick_real_split_half": 0.051095495075772324,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.051095495075772324,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "within_corr.mean_abs_diff",
+      "real": 0.0,
+      "synthetic": 0.025152875051500687,
+      "abs_diff": 0.025152875051500687,
+      "yardstick_real_split_half": 0.06945751204832458,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.06945751204832458,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "reporting.p_rr",
+      "real": 0.8836886005560705,
+      "synthetic": 0.8678504587574748,
+      "abs_diff": 0.015838141798595662,
+      "yardstick_real_split_half": 0.012311661105442795,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.012311661105442795,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "reporting.p_rm",
+      "real": 0.31532104259376986,
+      "synthetic": 0.47439684884293454,
+      "abs_diff": 0.15907580624916468,
+      "yardstick_real_split_half": 0.21679978407989048,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.21679978407989048,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "reporting.report_rate",
+      "real": 0.7320703653585927,
+      "synthetic": 0.7823501483679525,
+      "abs_diff": 0.05027978300935976,
+      "yardstick_real_split_half": 0.10953450219505267,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.10953450219505267,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "reporting.gap_length_TV",
+      "real": 0.0,
+      "synthetic": 0.0514827388375746,
+      "abs_diff": 0.0514827388375746,
+      "yardstick_real_split_half": 0.06254846213491856,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.06254846213491856,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "training.session_day_rate",
+      "real": 0.675744248985115,
+      "synthetic": 0.615080118694362,
+      "abs_diff": 0.060664130290753016,
+      "yardstick_real_split_half": 0.07221998185300937,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.07221998185300937,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "endpoint.eligible_rate",
+      "real": 0.6578146143437077,
+      "synthetic": 0.6952640949554896,
+      "abs_diff": 0.03744948061178188,
+      "yardstick_real_split_half": 0.10928291891594644,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.10928291891594644,
+      "within_tolerance": true
+    },
+    {
+      "domain": "SM",
+      "stat": "endpoint.readiness_decline_3d_prevalence_eligible",
+      "real": 0.4044766708701135,
+      "synthetic": 0.4396120323011831,
+      "abs_diff": 0.0351353614310696,
+      "yardstick_real_split_half": 0.01974880374593585,
+      "yardstick_real_holdout": null,
+      "yardstick": 0.01974880374593585,
+      "within_tolerance": true
+    },
+    {
+      "domain": "CA",
+      "stat": "matches_per_team_season_p50",
+      "real": 27.0,
+      "synthetic": 14.5,
+      "abs_diff": 12.5,
+      "yardstick_real_split_half": null,
+      "yardstick_real_holdout": 0.5,
+      "yardstick": 0.5,
+      "within_tolerance": false
+    },
+    {
+      "domain": "CA",
+      "stat": "share_rest_le_3_days",
+      "real": 0.18140929535232383,
+      "synthetic": 0.07504363001745201,
+      "abs_diff": 0.10636566533487182,
+      "yardstick_real_split_half": null,
+      "yardstick_real_holdout": 0.0014682924024713162,
+      "yardstick": 0.0014682924024713162,
+      "within_tolerance": false
+    },
+    {
+      "domain": "CA",
+      "stat": "role_starter",
+      "real": 0.572951825713409,
+      "synthetic": 0.5532837163654208,
+      "abs_diff": 0.019668109347988127,
+      "yardstick_real_split_half": null,
+      "yardstick_real_holdout": 0.026686970025802892,
+      "yardstick": 0.026686970025802892,
+      "within_tolerance": true
+    },
+    {
+      "domain": "CA",
+      "stat": "role_sub_used",
+      "real": 0.21195151887081928,
+      "synthetic": 0.20675554101578475,
+      "abs_diff": 0.005195977855034534,
+      "yardstick_real_split_half": null,
+      "yardstick_real_holdout": 0.007346726743215792,
+      "yardstick": 0.007346726743215792,
+      "within_tolerance": true
+    },
+    {
+      "domain": "CA",
+      "stat": "role_unused_sub",
+      "real": 0.21509665541577172,
+      "synthetic": 0.23996074261879446,
+      "abs_diff": 0.024864087203022744,
+      "yardstick_real_split_half": null,
+      "yardstick_real_holdout": 0.019340243282587072,
+      "yardstick": 0.019340243282587072,
+      "within_tolerance": true
+    },
+    {
+      "domain": "CA",
+      "stat": "full90_Goalkeeper",
+      "real": 0.9550810014727541,
+      "synthetic": 0.9495114006514658,
+      "abs_diff": 0.005569600821288323,
+      "yardstick_real_split_half": null,
+      "yardstick_real_holdout": 0.0035140499058025076,
+      "yardstick": 0.0035140499058025076,
+      "within_tolerance": true
+    },
+    {
+      "domain": "CA",
+      "stat": "full90_Defender",
+      "real": 0.7205756381702929,
+      "synthetic": 0.75,
+      "abs_diff": 0.02942436182970709,
+      "yardstick_real_split_half": null,
+      "yardstick_real_holdout": 0.013181423976599715,
+      "yardstick": 0.013181423976599715,
+      "within_tolerance": true
+    },
+    {
+      "domain": "CA",
+      "stat": "full90_Midfield",
+      "real": 0.5230806027266204,
+      "synthetic": 0.5673426937077483,
+      "abs_diff": 0.04426209098112788,
+      "yardstick_real_split_half": null,
+      "yardstick_real_holdout": 0.034233019083497684,
+      "yardstick": 0.034233019083497684,
+      "within_tolerance": true
+    },
+    {
+      "domain": "CA",
+      "stat": "full90_Attack",
+      "real": 0.3371701291409321,
+      "synthetic": 0.37,
+      "abs_diff": 0.03282987085906791,
+      "yardstick_real_split_half": null,
+      "yardstick_real_holdout": 0.03414617734236852,
+      "yardstick": 0.03414617734236852,
+      "within_tolerance": true
+    },
+    {
+      "domain": "CA",
+      "stat": "sub_minutes_p50",
+      "real": 18.0,
+      "synthetic": 18.0,
+      "abs_diff": 0.0,
+      "yardstick_real_split_half": null,
+      "yardstick_real_holdout": 1.0,
+      "yardstick": 1.0,
+      "within_tolerance": true
+    },
+    {
+      "domain": "CA",
+      "stat": "start_share_p50",
+      "real": 0.20833333333333334,
+      "synthetic": 0.36363636363636365,
+      "abs_diff": 0.1553030303030303,
+      "yardstick_real_split_half": null,
+      "yardstick_real_holdout": 0.004528985507246369,
+      "yardstick": 0.004528985507246369,
+      "within_tolerance": false
+    },
+    {
+      "domain": "CA",
+      "stat": "start_share_p75",
+      "real": 0.5692307692307692,
+      "synthetic": 0.8823529411764706,
+      "abs_diff": 0.31312217194570136,
+      "yardstick_real_split_half": null,
+      "yardstick_real_holdout": 0.005317725752508329,
+      "yardstick": 0.005317725752508329,
+      "within_tolerance": false
+    }
+  ],
+  "events": {
+    "injury_onsets": 784,
+    "injury_onsets_per_player_year": 1.5690739726027398,
+    "illness_episodes_per_player_year": 0.8545849315068493,
+    "injury_severity": {
+      "minor": 0.712,
+      "major": 0.288
+    },
+    "median_days_missed": 11.0,
+    "note": "Injury/illness rates follow assumptions A3-A5; there is no permitted real reference to compare with."
+  }
+}

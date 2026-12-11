@@ -1,0 +1,8 @@
+fixture_id,team_id,match_date,competition_type,opponent,home
+AG-SYN-F000001,AG-SYN-T01,2025-08-01,league,Invitational opponent,True
+AG-SYN-F000012,AG-SYN-T01,2025-08-16,league,Umberfield SK,False
+AG-SYN-F000023,AG-SYN-T01,2025-08-28,league,Thistlewick FC,True
+AG-SYN-F000232,AG-SYN-T01,2025-09-03,cup,Cup opponent B,False
+AG-SYN-F000234,AG-SYN-T01,2025-09-11,other,Cup opponent C,True
+AG-SYN-F000034,AG-SYN-T01,2025-09-14,league,Saltmarsh City,False
+AG-SYN-F000045,AG-SYN-T01,2025-09-26,league,Ravenmark IL,True

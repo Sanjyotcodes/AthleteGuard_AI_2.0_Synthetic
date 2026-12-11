@@ -1,0 +1,25 @@
+player_id,player_name,team_id,team_name,position,sub_position,date_of_birth,preferred_foot,height_cm
+AG-SYN-000001,Hana Yilmaz,AG-SYN-T01,Aurora Fjordvale,Goalkeeper,Goalkeeper,2006-11-16,right,163.9
+AG-SYN-000002,Carmen Okafor,AG-SYN-T01,Aurora Fjordvale,Goalkeeper,Goalkeeper,1999-01-15,right,173.2
+AG-SYN-000003,Wanjiru Strand,AG-SYN-T01,Aurora Fjordvale,Defender,Left-Back,2003-04-26,right,164.3
+AG-SYN-000004,Ebele Westby,AG-SYN-T01,Aurora Fjordvale,Defender,Centre-Back,2003-12-20,right,166.9
+AG-SYN-000005,Aiko Myklebust,AG-SYN-T01,Aurora Fjordvale,Defender,Centre-Back,2003-07-25,right,162.0
+AG-SYN-000006,Mariam Myklebust,AG-SYN-T01,Aurora Fjordvale,Defender,Centre-Back,2001-07-13,right,170.8
+AG-SYN-000007,Nora Nakamura,AG-SYN-T01,Aurora Fjordvale,Defender,Right-Back,2003-01-30,left,174.7
+AG-SYN-000008,Liv Birkeland,AG-SYN-T01,Aurora Fjordvale,Defender,Centre-Back,1998-08-17,left,159.7
+AG-SYN-000009,Eira Westby,AG-SYN-T01,Aurora Fjordvale,Midfield,Central Midfield,2002-07-07,left,161.9
+AG-SYN-000010,Amara Oyelaran,AG-SYN-T01,Aurora Fjordvale,Midfield,Attacking Midfield,2000-04-09,right,173.4
+AG-SYN-000011,Olena Rautio,AG-SYN-T01,Aurora Fjordvale,Midfield,Central Midfield,2002-07-07,both,168.4
+AG-SYN-000012,Signe Esposito,AG-SYN-T01,Aurora Fjordvale,Midfield,Defensive Midfield,1995-12-30,left,162.5
+AG-SYN-000013,Ada Fjeld,AG-SYN-T01,Aurora Fjordvale,Midfield,Defensive Midfield,2002-01-13,right,162.3
+AG-SYN-000014,Bianca Varela,AG-SYN-T01,Aurora Fjordvale,Midfield,Central Midfield,2002-11-29,right,173.4
+AG-SYN-000015,Yasmin Arslan,AG-SYN-T01,Aurora Fjordvale,Midfield,Right Midfield,2008-07-01,right,170.1
+AG-SYN-000016,Siri Halvorsen,AG-SYN-T01,Aurora Fjordvale,Midfield,Central Midfield,2000-06-26,right,171.4
+AG-SYN-000017,Nadia Delacroix,AG-SYN-T01,Aurora Fjordvale,Midfield,Central Midfield,2007-04-17,right,176.7
+AG-SYN-000018,Naledi Ferreira,AG-SYN-T01,Aurora Fjordvale,Attack,Centre-Forward,2007-07-21,right,173.7
+AG-SYN-000019,Ximena Holm,AG-SYN-T01,Aurora Fjordvale,Attack,Centre-Forward,2001-06-03,right,158.5
+AG-SYN-000020,Noor Fjeld,AG-SYN-T01,Aurora Fjordvale,Attack,Centre-Forward,1999-12-11,right,161.8
+AG-SYN-000021,Ivy Rinaldi,AG-SYN-T01,Aurora Fjordvale,Attack,Left Winger,2002-05-20,left,163.5
+AG-SYN-000022,Mira Fjeld,AG-SYN-T01,Aurora Fjordvale,Attack,Centre-Forward,2007-08-08,right,157.2
+AG-SYN-000023,Ayla Rasku,AG-SYN-T01,Aurora Fjordvale,Attack,Centre-Forward,2006-07-29,left,175.6
+AG-SYN-000024,Oda Kowalczyk,AG-SYN-T01,Aurora Fjordvale,Attack,Centre-Forward,2006-12-03,both,166.2

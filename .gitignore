@@ -1,0 +1,31 @@
+.venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+*.sqlite*
+*.tsbuildinfo
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+
+# Public reference data (download locally; never committed)
+data/raw/*
+data/processed/*
+data/reference/*
+!data/reference/.gitkeep
+
+# Synthetic datasets: only the default demo season is committed
+data/synthetic/*.parquet
+data/synthetic/*/
+!data/synthetic/season_2025_26/
+models/synthetic/*.joblib
+models/trained/
+
+# Club datasets stay local
+data/datasets/
+
+# Local leftovers from the earlier prototype (not part of this repository)
+research/
+PACKAGE_MANIFEST.json

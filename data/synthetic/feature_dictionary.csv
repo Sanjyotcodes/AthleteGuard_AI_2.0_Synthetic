@@ -1,0 +1,147 @@
+field,table,dtype,unit,domain,availability,provenance,method,model_role,limitations
+player_id,players,string,,AG-SYN-000001..,static,IDENTITY,Sequential fictional ID,key,Not a predictor; never parse team from it
+player_name,players,string,,invented,static,IDENTITY,Sampled from fictional given/family name lists independent of any source,display,Not a predictor; any resemblance to a real person is coincidental
+team_id,players,string,,AG-SYN-T01..,static,IDENTITY,Explicit column,key,Not a predictor
+team_name,players,string,,invented,static,IDENTITY,Fictional club names,display,
+is_synthetic,all,bool,,true,static,IDENTITY,Constant,metadata,Must be true on every exported row
+date_of_birth,players,date,,age 17-36 at season start,static,ASSUMPTION,"Age shape from CA DK1 men's reference, configurable for women's cohort",generator_internal,No women's age source in permitted data
+age,player_day_features,float,years,15-40,as of date t,DERIVED,(t - date_of_birth)/365.25,feature,Assumed distribution; synthetic-only experiments
+height_cm,players,float,cm,150-190,static,ASSUMPTION,Configured women's distribution; CA heights are men's and not transferred,display,Display only; not a model input
+position,players,category,,Goalkeeper|Defender|Midfield|Attack,static,CA,Squad composition from CA DK1 position proportions,feature,Men's league proportions
+sub_position,players,category,,CA sub-positions,static,CA,Conditional on position,display,
+preferred_foot,players,category,,right|left|both,static,CA,Conditional on position,display,
+baseline_*,latent_players,float,scale units,,static,SM,"Player random effects (wellness means, within-SD, reporting propensity, load tolerance)",generator_internal,Never exported to models or API
+fixture_id,fixtures,string,,AG-SYN-F######,scheduled,IDENTITY,Fictional fixture,key,
+match_date,fixtures,date,,season window,scheduled,CA,Team calendar sampled from DK1 rest-day / congestion templates; one fixture per team per day max,key,Men's schedule density applied to women's cohort (ASSUMPTION)
+competition_type,fixtures,category,,league|cup|other,scheduled,CA,DK1 competition mix,display,
+match_role,appearances,category,,starter|sub_used|unused_sub|not_selected|unavailable,after match,CA,"Conditional on availability, position and player start propensity",generator_internal,unavailable only from simulated injury/illness
+starter,appearances,bool,,,after match,DERIVED,match_role == starter,generator_internal,Lineup-supported pattern from CA lineups
+minutes_played,appearances,int,min,0-120,after match,CA,Role- and position-conditional empirical minutes,generator_internal,"Exposure proxy, not physiological load"
+goals,appearances,int,count,>=0,after match,CA,Poisson on minutes using CA per90 by position rates,display,Display only
+assists,appearances,int,count,>=0,after match,CA,Poisson on minutes using CA per90 by position rates,display,Display only
+yellow_cards,appearances,int,count,>=0,after match,CA,Poisson on minutes using CA per90 by position rates,display,Display only
+red_cards,appearances,int,count,>=0,after match,CA,Poisson on minutes using CA per90 by position rates,display,Display only
+session_id,training_sessions,string,,,end of day,IDENTITY,,key,
+session_type,training_sessions,category,,training|match,end of day,ASSUMPTION,Match days carry one match session; no extra training sRPE double-counted,generator_internal,SoccerMon does not label match sessions
+duration_min,training_sessions,int,min,0-180,end of day,SM,Empirical duration conditional on weekday/session type,generator_internal,
+rpe,training_sessions,int,CR-10,0-10,end of day,SM,"Empirical RPE, correlated with duration (SM r~0.40)",generator_internal,
+srpe,training_sessions,float,AU,>=0,end of day,DERIVED,rpe * duration_min,generator_internal,
+load,wellness_daily,float,AU,>=0 or null,next morning,DERIVED,Sum of day srpe; null when no session record (rest vs missing ambiguous),generator_internal,Input to load features
+session_count,wellness_daily,int,count,0-3 or null,next morning,DERIVED,Sessions recorded that day,generator_internal,
+rest_day_flag,wellness_daily,bool,,,scheduled,ASSUMPTION,Known scheduled rest (generator truth); exported only as display,display,Models cannot distinguish rest from missing; not a model input
+wellness_report_present,wellness_daily,bool,,,next morning,SM,"Two-state Markov reporting with player propensity (SM P(r|r)=0.88, P(r|miss)=0.32)",generator_internal,
+readiness,wellness_daily,int,scale,1-10,next morning,SM,"Latent AR state + player effect + load response, discretised",generator_internal,Self-reported proxy
+fatigue,wellness_daily,int,scale,"1-5 (higher = fresher, source orientation)",next morning,SM,Correlated latent component,generator_internal,Models use fatigue_burden = 6 - fatigue
+fatigue_burden,wellness_daily,int,scale,1-5 (higher = more fatigue),next morning,DERIVED,6 - fatigue,generator_internal,
+sleep_quality,wellness_daily,int,scale,1-5,next morning,SM,Correlated latent component,generator_internal,
+sleep_duration_hours,wellness_daily,float,h,"0-24 (SM observed 1-12, half-hour grid)",next morning,SM,"Player mean + noise, snapped to SM grid",generator_internal,"Hours, not minutes"
+soreness,wellness_daily,int,scale,1-5 (source orientation; evidence suggests higher = better),next morning,SM,Correlated latent component,generator_internal,Direction unverified; excluded from model inputs
+stress,wellness_daily,int,scale,1-5 (source orientation; evidence suggests higher = better),next morning,SM,Correlated latent component,generator_internal,Direction unverified; excluded from model inputs
+mood,wellness_daily,int,scale,1-5 (source orientation; evidence suggests higher = better),next morning,SM,Correlated latent component,generator_internal,Direction unverified; excluded from model inputs
+injury_report_present,wellness_daily,bool,,,next morning,SM,Self-reported complaint process; persists across days per SM repetition pattern,generator_internal,Not a time-loss injury
+self_reported_injury_location,wellness_daily,category,,SM body sites,next morning,SM,SM site proportions,display,
+self_reported_injury_severity,wellness_daily,category,,minor|major,next morning,SM,SM severity proportions,display,
+illness_report_present,wellness_daily,bool,,,next morning,ASSUMPTION,Configured illness rate (SM TeamA 2020 has only 2 reports),display,Rate is an assumption
+illness_symptoms,wellness_daily,string,,free list,next morning,ASSUMPTION,Small symptom vocabulary,display,
+team_performance_rating,appearances,int,scale,1-10,after match,SM,NOT GENERATED in syn-0.1.0 (A11): only 26 SM reports in the fit partition,display,Thin evidence; reserved field
+offensive_performance_rating,appearances,int,scale,1-10,after match,SM,NOT GENERATED in syn-0.1.0 (A11): only 26 SM reports in the fit partition,display,Thin evidence; reserved field
+defensive_performance_rating,appearances,int,scale,1-10,after match,SM,NOT GENERATED in syn-0.1.0 (A11): only 26 SM reports in the fit partition,display,Thin evidence; reserved field
+illness_event_id,illness_events,string,,AG-SYN-L######,onset,IDENTITY,,key,
+illness_onset_date,illness_events,date,,,onset,ASSUMPTION,Daily hazard from A5 episodes per player-season,generator_internal,SM fit partition has 2 illness reports
+days_ill,illness_events,int,days,>=1,recovery (future),ASSUMPTION,Log-normal duration (A5),generator_internal,Hidden while ongoing in the API
+symptoms,illness_events,string,,small vocabulary,onset,ASSUMPTION,Random 1-2 symptoms,display,
+logged,training_sessions,bool,,,end of day,ASSUMPTION,Player session-logging propensity from SM per-athlete session-day rates (A8),generator_internal,Unlogged sessions add true load but are missing in exported load
+severity,injury_events,category,,minor|major,onset,SM,SM self-reported severity mix (minor 73% / major 27%),display,Self-report severity mapped onto assumed time-loss durations
+censored_at_end,injury_events,bool,,,offline,DERIVED,Episode extends beyond the simulated timeline,metadata,
+is_warmup,wellness_daily,bool,,,static,DERIVED,First warm-up days of the timeline; excluded from experiments,metadata,
+injury_event_id,injury_events,string,,,onset,IDENTITY,,key,
+injury_onset_date,injury_events,date,,,onset (future relative to features),ASSUMPTION,Discrete-time hazard: configurable base rate x exposure/load/history multipliers,label,"TI unavailable; hazard is assumed, not a validated injury predictor"
+injury_body_area,injury_events,category,,knee|foot_ankle|leg|thigh|hip_groin|trunk|head_neck,onset,ASSUMPTION,SM self-reported site proportions mapped to areas,display,Complaint sites are not clinical diagnoses
+days_missed,injury_events,int,days,>=1,return (future),ASSUMPTION,Configured log-normal duration by severity,generator_internal,Never a feature for the onset day
+return_date,injury_events,date,,,return (future),DERIVED,onset + days_missed,generator_internal,Never a feature before it happens
+games_missed,injury_events,int,count,>=0,return (future),DERIVED,Team fixtures inside absence,generator_internal,
+availability_status,wellness_daily,category,,available|injured|ill,start of day,DERIVED,From events active on that day,generator_internal,Active injury rows are excluded from onset negatives
+readiness_mean_3d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+readiness_std_3d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+readiness_count_3d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+readiness_mean_7d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+readiness_std_7d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+readiness_count_7d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+readiness_mean_28d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+readiness_std_28d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+readiness_count_28d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+fatigue_burden_mean_3d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+fatigue_burden_std_3d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+fatigue_burden_count_3d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+fatigue_burden_mean_7d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+fatigue_burden_std_7d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+fatigue_burden_count_7d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+fatigue_burden_mean_28d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+fatigue_burden_std_28d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+fatigue_burden_count_28d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_quality_mean_3d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_quality_std_3d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_quality_count_3d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_quality_mean_7d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_quality_std_7d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_quality_count_7d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_quality_mean_28d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_quality_std_28d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_quality_count_28d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_duration_hours_mean_3d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_duration_hours_std_3d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_duration_hours_count_3d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_duration_hours_mean_7d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_duration_hours_std_7d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_duration_hours_count_7d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_duration_hours_mean_28d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_duration_hours_std_28d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_duration_hours_count_28d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+readiness_latest,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+fatigue_burden_latest,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_quality_latest,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_duration_hours_latest,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+readiness_z,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+fatigue_burden_z,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_quality_z,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+sleep_duration_hours_z,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+readiness_age,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+load_sum_7d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+load_sum_28d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+load_observed_7d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+load_observed_28d,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+acwr_coupled,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+acwr_uncoupled,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+load_missing,player_day_features,float,,see ml/feature_engineering.py,records dated < t (date-only cutoff),DERIVED,ml.feature_engineering.feature_calendar,feature,Computed after simulation; never generated directly
+minutes_last_7d,player_day_features,float,min or count,>=0,records dated < t,DERIVED,sum,feature,Exposure proxy from CA-informed schedule
+minutes_last_14d,player_day_features,float,min or count,>=0,records dated < t,DERIVED,sum,feature,Exposure proxy from CA-informed schedule
+minutes_last_28d,player_day_features,float,min or count,>=0,records dated < t,DERIVED,sum,feature,Exposure proxy from CA-informed schedule
+matches_last_7d,player_day_features,float,min or count,>=0,records dated < t,DERIVED,count,feature,Exposure proxy from CA-informed schedule
+matches_last_14d,player_day_features,float,min or count,>=0,records dated < t,DERIVED,count,feature,Exposure proxy from CA-informed schedule
+matches_last_28d,player_day_features,float,min or count,>=0,records dated < t,DERIVED,count,feature,Exposure proxy from CA-informed schedule
+full_matches_last_14d,player_day_features,float,min or count,>=0,records dated < t,DERIVED,count minutes>=90,feature,Exposure proxy from CA-informed schedule
+consecutive_starts,player_day_features,float,min or count,>=0,records dated < t,DERIVED,run length up to t-1,feature,Exposure proxy from CA-informed schedule
+match_minutes_ewma,player_day_features,float,min or count,>=0,records dated < t,DERIVED,EWMA span 7 of daily minutes,feature,Exposure proxy from CA-informed schedule
+match_load_ratio,player_day_features,float,min or count,>=0,records dated < t,DERIVED,"7d mean / 28d mean daily minutes (coupled, documented); null if denominator 0",feature,Exposure proxy from CA-informed schedule
+days_since_last_match,player_day_features,float,min or count,>=0,records dated < t,DERIVED,calendar days,feature,Exposure proxy from CA-informed schedule
+team_fixtures_last_7d,player_day_features,float,min or count,>=0,records dated < t,DERIVED,team fixtures count,feature,Exposure proxy from CA-informed schedule
+short_rest_matches_14d,player_day_features,float,min or count,>=0,records dated < t,DERIVED,matches with <=3 days since previous,feature,Exposure proxy from CA-informed schedule
+prior_injury_count,player_day_features,float,count or days,>=0 or null,known by t,DERIVED,completed onsets before t,feature,Only completed/known past episodes
+injuries_last_90d,player_day_features,float,count or days,>=0 or null,known by t,DERIVED,onsets in t-90..t-1,feature,Only completed/known past episodes
+injuries_last_365d,player_day_features,float,count or days,>=0 or null,known by t,DERIVED,onsets in t-365..t-1,feature,Only completed/known past episodes
+days_since_last_injury,player_day_features,float,count or days,>=0 or null,known by t,DERIVED,since last onset,feature,Only completed/known past episodes
+days_since_return,player_day_features,float,count or days,>=0 or null,known by t,DERIVED,since last return <= t-1,feature,Only completed/known past episodes
+recent_return_flag,player_day_features,float,count or days,>=0 or null,known by t,DERIVED,return within 28d,feature,Only completed/known past episodes
+previous_completed_injury_duration,player_day_features,float,count or days,>=0 or null,known by t,DERIVED,days of last completed episode,feature,Only completed/known past episodes
+prior_days_missed,player_day_features,float,count or days,>=0 or null,known by t,DERIVED,sum over completed episodes,feature,Only completed/known past episodes
+wellness_missing_rate_7d,player_day_features,float,share,0-1,records dated < t,DERIVED,1 - reports/7 over t-7..t-1,feature,
+readiness_decline_3d,labels,float,,1|0|null,future t+1..t+3,DERIVED,ml.endpoints.build_labels,label,Synthetic-only metric
+new_injury_onset_7d,labels,float,,1|0|null,future t+1..t+7,DERIVED,Onset in t+1..t+7; null if injured/ill at t or horizon truncated,label,Assumed hazard; not clinical validation
+label_available,labels,bool,,,offline only,DERIVED,Label not null,label,
+observed_days_7d,player_day_features,int|string,,,records dated < t,DERIVED,wellness reports t-7..t-1,metadata,
+history_length_days,player_day_features,int|string,,,records dated < t,DERIVED,days since first record,metadata,
+missing_feature_count,player_day_features,int|string,,,records dated < t,DERIVED,nulls in feature row,metadata,
+data_quality_flag,player_day_features,int|string,,,records dated < t,DERIVED,readiness quality gate reasons,metadata,
+generation_version,all,string,,,static,ASSUMPTION,Generator metadata,metadata,Never a model input
+scenario_id,all,string,,,static,ASSUMPTION,Generator metadata,metadata,Never a model input
+seed,all,string,,,static,ASSUMPTION,Generator metadata,metadata,Never a model input

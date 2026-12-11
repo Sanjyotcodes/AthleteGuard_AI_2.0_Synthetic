@@ -1,0 +1,15 @@
+player_id,injury_onset_date,return_date,injury_body_area,severity
+AG-SYN-000001,2025-07-01,2025-07-12,trunk,minor
+AG-SYN-000005,2025-07-03,2025-07-14,leg,minor
+AG-SYN-000006,2025-07-24,2025-08-07,thigh,major
+AG-SYN-000017,2025-07-25,2025-08-08,leg,minor
+AG-SYN-000010,2025-07-28,2025-08-01,leg,minor
+AG-SYN-000004,2025-07-30,2025-08-04,head_neck,minor
+AG-SYN-000018,2025-08-03,2025-08-13,knee,minor
+AG-SYN-000013,2025-08-06,2025-08-14,foot_ankle,minor
+AG-SYN-000001,2025-08-29,2025-09-20,foot_ankle,minor
+AG-SYN-000006,2025-08-30,2025-09-03,knee,minor
+AG-SYN-000018,2025-09-08,2025-09-12,knee,minor
+AG-SYN-000020,2025-09-09,2025-09-11,foot_ankle,minor
+AG-SYN-000001,2025-09-21,,knee,major
+AG-SYN-000006,2025-09-23,2025-09-27,thigh,minor
